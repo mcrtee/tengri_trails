@@ -1,10 +1,16 @@
 services:
   - type: web
-    name: tengri-trails
+    name: tengri-trails-mcrtee
     runtime: docker
     plan: free
     healthCheckPath: /healthz
     envVars:
+      - key: Database__Provider
+        value: Postgres
+      - key: ConnectionStrings__Postgres
+        fromDatabase:
+          name: tengri-trails-mcrtee-db
+          property: connectionString
       - key: Telegram__BotToken
         sync: false
       - key: Telegram__ChatId
@@ -13,8 +19,9 @@ services:
         sync: false
       - key: Authentication__Google__ClientSecret
         sync: false
-      # Optional: persistent Postgres (e.g. Neon) instead of the temporary SQLite file
-      # - key: Database__Provider
-      #   value: Postgres
-      # - key: ConnectionStrings__Postgres
-      #   sync: false
+
+databases:
+  - name: tengri-trails-mcrtee-db
+    databaseName: tengritrails
+    user: tengritrails
+    plan: free

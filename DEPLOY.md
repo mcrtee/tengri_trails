@@ -18,17 +18,12 @@ dotnet run
 ```
 Откройте http://localhost:5000 (порт напечатает dotnet). База SQLite `tengri.db` создаётся сама.
 
-## 3. Онлайн (Render + Neon Postgres)
-1. Создайте бесплатную базу на neon.tech и скопируйте параметры подключения.
-2. Загрузите проект в GitHub (файл `Dockerfile` уже есть).
-3. На render.com: New → Web Service → ваш репозиторий → Runtime **Docker**. Health check path: `/healthz`.
-4. Environment variables:
-   - `Database__Provider` = `Postgres`
-   - `ConnectionStrings__Postgres` = `Host=...;Database=...;Username=...;Password=...;SSL Mode=Require;Trust Server Certificate=true`
-   - `Telegram__BotToken` = токен бота
-   - `Telegram__ChatId` = ваш chat id
-   - `Authentication__Google__ClientId` = OAuth Client ID из Google Cloud
-   - `Authentication__Google__ClientSecret` = OAuth Client Secret из Google Cloud
+## 3. Онлайн (Render)
+1. Загрузите проект в GitHub (файлы `Dockerfile` и `render.yaml` уже настроены).
+2. На render.com выберите **New → Blueprint**, подключите репозиторий и подтвердите создание сервисов из `render.yaml`.
+3. Blueprint создаёт бесплатный Web Service и бесплатный PostgreSQL, подключённый через `Database__Provider` и `ConnectionStrings__Postgres`. Health check: `/healthz`.
+4. Бесплатная база Render удаляется через 30 дней. Для долгосрочного хранения заявок до истечения срока переключите базу на платный план или настройте внешнюю PostgreSQL-базу.
+5. Telegram-уведомления и Google OAuth необязательны для запуска сайта. Чтобы включить их, задайте `Telegram__BotToken`, `Telegram__ChatId`, `Authentication__Google__ClientId` и `Authentication__Google__ClientSecret` в Environment Variables Render. Не храните эти значения в Git.
 
 ## Google OAuth
 1. Откройте Google Cloud Console: https://console.cloud.google.com/.
